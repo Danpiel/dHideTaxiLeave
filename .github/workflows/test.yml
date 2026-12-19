@@ -1,0 +1,26 @@
+# On every push and pull request: the Lua parses, and every file has LF line endings without a BOM.
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lua syntax
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+          for f in *.lua; do luac5.1 -p "$f"; done
+
+      - name: LF line endings, no BOM
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            if grep -Iq $'\r' "$f"; then echo "::error file=$f::CRLF line endings"; bad=1; fi
+            if [ "$(head -c3 "$f" | od -An -tx1 | tr -d ' ')" = "efbbbf" ]; then echo "::error file=$f::BOM"; bad=1; fi
+          done < <(git ls-files -z)
+          exit $bad
