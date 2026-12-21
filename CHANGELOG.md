@@ -1,5 +1,13 @@
 # dHideTaxiLeave changelog
 
+## 1.2.0
+
+- **German and French.** The addon speaks both, besides English and Russian.
+- **The settings window remembers its place.** `/daddons` opens where you left it, after `/reload` and on
+  your other characters too, and has one size on every page.
+
+The `.toc` changed: restart the game after updating, `/reload` is not enough.
+
 ## 1.1.0
 
 - **Settings in the shared settings window.** `/dhtl` and the addon compartment open the addon's page

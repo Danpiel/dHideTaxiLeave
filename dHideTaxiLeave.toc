@@ -1,11 +1,13 @@
 ## Interface: 16001
 ## Title: |cFFFFFFFFd|r|cFF33BBFFHideTaxiLeave|r
 ## Notes: Hides Blizzard's leave button on flight-master flights while EllesmereUI's Flight Timer shows its own early exit button.
+## Notes-deDE: Blendet Blizzards Ausstiegsknopf auf Flügen aus, solange der Flight Timer von EllesmereUI seinen eigenen Knopf zum vorzeitigen Landen zeigt.
+## Notes-frFR: Masque le bouton de sortie de Blizzard en vol tant que le Flight Timer d'EllesmereUI affiche son propre bouton d'atterrissage anticipé.
 ## Notes-ruRU: Прячет кнопку Blizzard «Остановиться» в полёте на такси, пока Flight Timer из EllesmereUI показывает свою кнопку досрочной посадки.
 ## Author: Danpiel
-## Version: 1.1.0
+## Version: 1.2.0
 ## Category: Travel
-## SavedVariables: dHideTaxiLeaveDB
+## SavedVariables: dHideTaxiLeaveDB, LibDanpielUIDB
 ## IconTexture: Interface\Icons\ability_mount_wyvern_01
 ## AddonCompartmentFunc: dHideTaxiLeave_OnAddonCompartmentClick
 ## OptionalDeps: EllesmereUI, EllesmereUIActionBars, EllesmereUIForeverEssentials

@@ -202,15 +202,18 @@ local T = UI.Text
 local function SettingsPage(host)
     local db = dHideTaxiLeaveDB
     UI:Rows(host, {
-        { title = T("Hide duplicate exit", "Скрывать дубликат кнопки выхода"), on = not db.disabled, run = function()
+        { title = T("Hide duplicate exit", "Скрывать дубликат кнопки выхода",
+            "Doppelten Ausstiegsknopf ausblenden", "Masquer le bouton de sortie en double"), on = not db.disabled, run = function()
             db.disabled = not db.disabled
             Watch(0, "settings")
             SettingsPage(host)
         end },
     }, T("Only hides the game button when Flight Timer shows its own exit.",
-        "Кнопка игры скрывается только в полёте, когда у Flight Timer видна своя кнопка выхода."))
+        "Кнопка игры скрывается только в полёте, когда у Flight Timer видна своя кнопка выхода.",
+        "Blendet den Knopf des Spiels nur aus, wenn Flight Timer seinen eigenen zeigt.",
+        "Ne masque le bouton du jeu que lorsque Flight Timer affiche le sien."))
 end
-UI:Register(ADDON, T("Flight paths", "Полёты"), SettingsPage, { subtitle = "v" .. VERSION })
+UI:Register(ADDON, T("Flight paths", "Полёты", "Flugrouten", "Trajets aériens"), SettingsPage, { subtitle = "v" .. VERSION })
 
 -- /dhtl and the addon compartment: the settings; /dhtl dump: what the addon sees.
 local function Open()
